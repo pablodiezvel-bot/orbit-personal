@@ -1,0 +1,9 @@
+{
+  "name": "orbit-personal",
+  "main": "worker.js",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": true,
+  "d1_databases": [
+    { "binding": "ORBIT_DB", "database_name": "orbit-actividad","database_id": "0c235de2-f34e-4900-ad0a-733569b35153" }
+  ]
+}

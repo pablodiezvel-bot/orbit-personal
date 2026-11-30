@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instalar Orbit</title>
+  <link rel="icon" href="orbit.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f6f7f9; color: #171923; font: 1rem/1.55 Inter, system-ui, sans-serif }
+    main { max-width: 54rem; margin: auto; padding: clamp(2rem,8vw,6rem) 1.5rem }
+    header { display: flex; align-items: center; gap: .8rem; font-weight: 650; font-size: 1.35rem }
+    header img { width: 3rem; height: 3rem }
+    h1 { max-width: 14ch; font-size: clamp(2.8rem,8vw,5.4rem); line-height: 1.02; letter-spacing: -.055em; margin: 1em 0 .3em }
+    p { max-width: 54ch }
+    .action { display: inline-block; color: white; background: #222737; padding: .8rem 1.35rem; border-radius: 2rem; font-weight: 600; text-decoration: none }
+    section { border-top: 1px solid #cdd0d8; margin-top: 2.5rem; padding-top: .7rem }
+    li { margin-bottom: .65rem }
+    a { color: #273d80 }
+    [hidden] { display:none }
+  </style>
+</head>
+<body><main>
+  <header><img src="orbit.png" alt="">orbit.</header>
+  <h1>Instala tu propio Orbit.</h1>
+  <p>Busca y navega desde una dirección personal. Tu copia de Orbit funciona en tu cuenta de Cloudflare y usa las búsquedas de tu cuenta de SerpApi.</p>
+  <a class="action" id="install" hidden>Crear mi Orbit</a>
+  <p id="preview">El botón de instalación se activa al publicar esta página en GitHub Pages.</p>
+  <section>
+    <h2>Qué necesitas</h2>
+    <ol>
+      <li>Entra en <a href="https://serpapi.com/manage-api-key">tu cuenta de SerpApi</a> y copia tu clave privada.</li>
+      <li>Pulsa «Crear mi Orbit». Cloudflare te pedirá que inicies sesión y conectes GitHub o GitLab para guardar tu copia.</li>
+      <li>Pega la clave en <code>SERPAPI_API_KEY</code>, elige una contraseña para Orbit en <code>PASSWORD</code> y confirma el despliegue. Cloudflare te dará tu enlace personal.</li>
+      <li>Guarda tu enlace personal para buscar y navegar. Si invitas a alguien, comparte esta página de instalación para que cree su propio Orbit.</li>
+    </ol>
+    <p>Puedes empezar con los planes gratuitos, dentro de los límites de cada proveedor. Las búsquedas y sugerencias de tu instalación se guardan en tu base de datos de Cloudflare.</p>
+  </section>
+  <script>
+    const owner = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+    if (owner) {
+      const project = location.pathname.split('/').filter(Boolean)[0];
+      const repository = project && project !== 'index.html' ? project : location.hostname;
+      const deploy = new URL('https://deploy.workers.cloudflare.com/');
+      deploy.searchParams.set('url', 'https://github.com/' + owner[1] + '/' + repository);
+      const install = document.getElementById('install');
+      install.href = deploy.href;
+      install.hidden = false;
+      document.getElementById('preview').hidden = true;
+    }
+  </script>
+</main></body>
+</html>

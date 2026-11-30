@@ -1,0 +1,16 @@
+{
+  "name": "orbit-personal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler d1 migrations apply ORBIT_DB --remote && wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": {
+    "bindings": {
+      "SERPAPI_API_KEY": { "description": "Copia tu clave privada desde [tu cuenta de SerpApi](https://serpapi.com/manage-api-key)." },
+      "PASSWORD": { "description": "Elige una contraseña nueva para acceder a tu copia de Orbit." },
+      "ORBIT_DB": { "description": "Base personal de sugerencias y búsquedas de esta instalación." }
+    }
+  }
+}
